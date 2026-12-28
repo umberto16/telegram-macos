@@ -19,6 +19,12 @@
 
 All three share one implementation. The features are Swift packages, and the screens are written in [Loom](https://github.com/TelegramMessenger/Loom), a declarative UI language and engine. Each system adds only what exists there: windows, notifications, the clipboard, the key store. This is a separate app from [Telegram Desktop](https://github.com/telegramdesktop/tdesktop).
 
+## Fedora porting fork
+
+This fork ([umberto16/telegram-macos](https://github.com/umberto16/telegram-macos)) is a personal, experimental Fedora Linux porting workspace for the shared Linux/Windows client. It is not an official Telegram release, and there are no prebuilt binaries yet. See [FEDORA_PORTING.md](FEDORA_PORTING.md) for the current status, Fedora build and run steps, verified results, known issues and upstream links.
+
+Current snapshot (2026-12-28): Fedora 45, GNOME Wayland, AMD Radeon; upstream `loom` at `aa53923a4`; a Debug build with the sample account runs, and real sign-in via `--production` is the next verification step.
+
 ## Get it
 
 These downloads are for macOS.
