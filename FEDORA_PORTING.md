@@ -47,8 +47,22 @@ directly, make sure the helper processes can find the Swift runtime.
 
 ## Known limitations and observations
 
-- **Real sign-in is not verified yet.** `--sample` is an offline test account. The next check is
-  `--production` with the real Telegram servers. Do not commit credentials, API IDs or chat data.
+- **Real sign-in needs your own API credentials.** `--production` reaches Telegram production
+  servers, but `packages/ApiCredentials/Sources/ApiCredentials/Config.swift` falls back to the
+  test `api_id = 9` and its test hash. Production answers `API_ID_INVALID` for
+  `auth.sendCode`, `auth.exportLoginToken` and `auth.initPasskeyLogin` until you set:
+
+  ```sh
+  export TELEGRAM_API_ID=...
+  export TELEGRAM_API_HASH=...
+  packages/TelegramHost/.build/debug/Telegram --root <folder> --production
+  ```
+
+  Get an `api_id` and `api_hash` for your own application at
+  <https://my.telegram.org/apps> (or <https://core.telegram.org/api/obtaining_api_id>), then
+  restart the isolated production profile. Do not commit credentials, API hashes, codes or chat
+  data. On 2026-12-28 a fresh `--production` launch without these variables reached DC1 but
+  failed with `API_ID_INVALID`; real sign-in remains to be verified after setting them.
 - **Sample account network state is synthetic.** `OfflineAccountSeed` writes a disabled-by-design
   SOCKS proxy (`127.0.0.1:9`) and starts from `.waitingForNetwork`; with
   `TG_OFFLINE_SEED_ONLINE=1` it can report `online` and then return to `connecting`. The header
